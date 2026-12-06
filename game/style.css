@@ -1,0 +1,106 @@
+/* Dustline Survey — dusty orange-purple UI over a canvas world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #14101e; }
+body {
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  color: #f2e8d8;
+  overflow: hidden;
+}
+#app {
+  position: relative;
+  width: min(100vw, 160vh);
+  height: min(100vh, 62.5vw);
+  margin: 0 auto;
+  background: #0b1030;
+}
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(10,10,24,0.82), rgba(10,10,24,0.25) 85%, transparent);
+  pointer-events: none;
+}
+#hud button { pointer-events: auto; }
+#game-title { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #ffd66e; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+#planet-label { font-size: 11px; letter-spacing: 2px; color: #c9b8a8; margin-top: 2px; }
+.hud-mid { display: flex; gap: 18px; align-items: center; }
+.hud-stat { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
+.hud-label { font-size: 10px; letter-spacing: 2px; color: #c9b8a8; }
+.hud-stat span:not(.hud-label) { font-size: 18px; font-weight: 700; color: #fff; }
+#battery-bar { width: 90px; height: 10px; border: 1px solid #f2e8d8; border-radius: 5px; overflow: hidden; margin: 3px 0 1px; background: rgba(0,0,0,0.4); }
+#battery-fill { height: 100%; width: 100%; background: #7ee081; transition: width 0.2s; }
+#battery-fill.low { background: #ff5a4e; }
+#battery-num { font-size: 13px !important; }
+.hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.hud-samples { display: flex; gap: 10px; font-size: 13px; }
+.sample b { color: #fff; }
+.sample.ice { color: #7fd4e8; }
+.sample.ore { color: #f2b13d; }
+.sample.bio { color: #7ee081; }
+#sound-btn, #start-btn, #again-btn, #help-close {
+  font: inherit; cursor: pointer; border: 1px solid #ffd66e;
+  background: rgba(20,16,30,0.85); color: #ffd66e;
+  padding: 6px 14px; border-radius: 6px; letter-spacing: 1px;
+}
+#sound-btn:hover, #start-btn:hover, #again-btn:hover, #help-close:hover { background: #ffd66e; color: #14101e; }
+
+#log-panel {
+  position: absolute; top: 74px; right: 12px; width: 300px; max-height: 300px;
+  background: rgba(12,12,26,0.72); border: 1px solid rgba(242,232,216,0.25);
+  border-radius: 8px; padding: 8px 10px; overflow: hidden;
+}
+#log-title { font-size: 11px; letter-spacing: 2px; color: #ffd66e; margin-bottom: 6px; }
+#log { list-style: none; font-size: 12px; line-height: 1.45; }
+#log li { margin-bottom: 5px; color: #e8dcc8; }
+#log li.discovery { color: #7fd4e8; }
+#log li.region { color: #ffd66e; }
+#log li.bad { color: #ff8a7a; }
+#log li.win { color: #7ee081; }
+#log li .sol-tag { color: #9a8fa8; }
+
+#banner {
+  position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(127,212,232,0.9), rgba(255,214,110,0.9));
+  color: #14101e; font-weight: 800; letter-spacing: 1px; font-size: 15px;
+  padding: 8px 22px; border-radius: 6px; white-space: nowrap;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+#controls {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px 12px;
+  background: linear-gradient(transparent, rgba(10,10,24,0.85));
+  font-size: 12px; color: #c9b8a8;
+}
+#pads { display: flex; gap: 8px; }
+#pads button {
+  font: inherit; font-weight: 800; cursor: pointer;
+  background: rgba(20,16,30,0.85); color: #f2e8d8;
+  border: 1px solid #f2e8d8; border-radius: 6px; padding: 8px 16px;
+}
+#pads button:active { background: #ffd66e; color: #14101e; }
+#pad-scan { border-color: #7fd4e8 !important; color: #7fd4e8 !important; }
+
+#title-card, #end-card, #help-card {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 92%);
+  background: rgba(14,14,32,0.93); border: 1px solid #ffd66e; border-radius: 12px;
+  padding: 26px 30px; text-align: center;
+  box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+}
+#title-card h1, #end-card h1 { font-size: 34px; letter-spacing: 4px; color: #ffd66e; margin-bottom: 6px; }
+.tagline { color: #c9b8a8; margin-bottom: 16px; font-size: 14px; }
+.rules { text-align: left; font-size: 13px; line-height: 1.55; margin-bottom: 18px; }
+.rules p { margin-bottom: 8px; }
+.rules b { color: #7fd4e8; }
+#start-btn, #again-btn { font-size: 16px; padding: 10px 26px; }
+.fine { margin-top: 14px; font-size: 11px; color: #9a8fa8; }
+#end-stars { font-size: 34px; color: #ffd66e; letter-spacing: 6px; margin: 8px 0; }
+#end-text { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+#end-score { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+#help-card h2 { color: #ffd66e; letter-spacing: 3px; margin-bottom: 12px; }
+#help-card p { text-align: left; font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+.hidden { display: none !important; }

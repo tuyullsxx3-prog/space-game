@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dustline Survey — a rover survey on Keita-3b</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" width="1280" height="800"></canvas>
+
+  <header id="hud">
+    <div class="hud-left">
+      <div id="game-title">DUSTLINE SURVEY</div>
+      <div id="planet-label">KEITA-3b · FAR SIDE</div>
+    </div>
+    <div class="hud-mid">
+      <div class="hud-stat"><span class="hud-label">BATTERY</span><div id="battery-bar"><div id="battery-fill"></div></div><span id="battery-num">100</span></div>
+      <div class="hud-stat"><span class="hud-label">SOL</span><span id="sol">1 / 12</span></div>
+      <div class="hud-stat"><span class="hud-label">DAY</span><span id="daynight">DAY</span></div>
+      <div class="hud-stat"><span class="hud-label">SITES</span><span id="sites">0 / 12</span></div>
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-samples">
+        <span class="sample ice">ICE <b id="ice">0</b></span>
+        <span class="sample ore">ORE <b id="ore">0</b></span>
+        <span class="sample bio">BIOSIGN <b id="bio">0</b></span>
+      </div>
+      <button id="sound-btn" title="Sound on/off">SOUND ON</button>
+    </div>
+  </header>
+
+  <aside id="log-panel">
+    <div id="log-title">DISCOVERY LOG</div>
+    <ul id="log"></ul>
+  </aside>
+
+  <div id="banner" class="hidden"></div>
+
+  <footer id="controls">
+    <span id="hint">← → drive · hold E to SCAN near a site · beacons recharge · return to the lander when the atlas is full</span>
+    <div id="pads">
+      <button id="pad-left" aria-label="Drive left">◀</button>
+      <button id="pad-scan" aria-label="Scan">SCAN</button>
+      <button id="pad-right" aria-label="Drive right">▶</button>
+    </div>
+  </footer>
+
+  <div id="title-card">
+    <h1>DUSTLINE SURVEY</h1>
+    <p class="tagline">One rover. Twelve anomalies. Twelve sols.</p>
+    <div class="rules">
+      <p><b>Drive</b> Mote across the far side of Keita-3b with ← → or A / D.</p>
+      <p><b>Scan</b> each anomaly site: stop close and hold E. A scan logs the site and banks a sample — ice, ore or biosign.</p>
+      <p><b>Battery</b> drains as you drive, faster uphill and at night. Solar beacons recharge it — bank your samples there.</p>
+      <p><b>Regions</b> open as you finish them: the outer sites pay more, but the dark route costs more battery.</p>
+      <p><b>Win</b> by logging all 12 sites and driving home to the lander before sol 12 ends. Three rescues ends the run.</p>
+    </div>
+    <button id="start-btn">START SURVEY</button>
+    <p class="fine">Best score: <span id="best">0</span> · M toggles sound · H shows this card</p>
+  </div>
+
+  <div id="end-card" class="hidden">
+    <h1 id="end-title">ATLAS COMPLETE</h1>
+    <div id="end-stars"></div>
+    <p id="end-text"></p>
+    <p id="end-score"></p>
+    <button id="again-btn">SURVEY AGAIN</button>
+  </div>
+
+  <div id="help-card" class="hidden">
+    <h2>HOW TO PLAY</h2>
+    <p>Drive with ← → or A / D. Stop near a pulsing diamond and hold E (or the SCAN button) to scan it. Scans take 2 seconds and need you nearly still.</p>
+    <p>Battery drains while driving — faster uphill and at night. Park inside a beacon's glow to recharge and bank your samples.</p>
+    <p>Logging every site in a region charts the next one. Outer sites are worth more. Finish all 12, then drive home to the lander.</p>
+    <button id="help-close">CLOSE</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
